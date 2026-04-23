@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Feux actifs | Smart City{% endblock %}
+{% block page_title %}Feux actifs{% endblock %}
+{% block page_subtitle %}Vue rapide des feux actuellement actifs{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    {% for traffic_light in traffic_lights %}
+    <div class="col-md-6 col-xl-3">
+        <div class="card app-card text-center h-100">
+            <div class="card-body">
+                <span class="light-state large state-{{ traffic_light.etat_actuel }} mx-auto mb-3"></span>
+                <h5 class="fw-bold">{{ traffic_light.code }}</h5>
+                <p class="text-muted mb-2">{{ traffic_light.intersection.nom }}</p>
+                <div class="small mb-3">{{ traffic_light.get_mode_fonctionnement_display }} · {{ traffic_light.duree_cycle }} sec</div>
+                <a href="{{ traffic_light.get_absolute_url }}" class="btn btn-outline-primary btn-sm">Détail</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="card app-card">
+            <div class="card-body text-center py-5 text-muted">Aucun feu actif.</div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% include 'includes/pagination.html' %}
+{% endblock %}

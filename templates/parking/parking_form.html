@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}Formulaire parking | Smart City{% endblock %}
+{% block page_title %}{% if form.instance.pk %}Modifier un parking{% else %}Ajouter un parking{% endif %}{% endblock %}
+{% block page_subtitle %}Configuration d’un parking intelligent{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-xl-9">
+        <div class="card app-card">
+            <div class="card-body p-4">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                    {% endif %}
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">{{ form.nom.label }}</label>
+                            {{ form.nom }}
+                            <div class="text-danger small mt-1">{{ form.nom.errors }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">{{ form.zone.label }}</label>
+                            {{ form.zone }}
+                            <div class="text-danger small mt-1">{{ form.zone.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.capacite.label }}</label>
+                            {{ form.capacite }}
+                            <div class="text-danger small mt-1">{{ form.capacite.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.places_occupees.label }}</label>
+                            {{ form.places_occupees }}
+                            <div class="text-danger small mt-1">{{ form.places_occupees.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.tarif_horaire.label }}</label>
+                            {{ form.tarif_horaire }}
+                            <div class="text-danger small mt-1">{{ form.tarif_horaire.errors }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">{{ form.latitude.label }}</label>
+                            {{ form.latitude }}
+                            <div class="text-danger small mt-1">{{ form.latitude.errors }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">{{ form.longitude.label }}</label>
+                            {{ form.longitude }}
+                            <div class="text-danger small mt-1">{{ form.longitude.errors }}</div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                {{ form.actif }}
+                                <label class="form-check-label">{{ form.actif.label }}</label>
+                            </div>
+                            <div class="text-danger small mt-1">{{ form.actif.errors }}</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button class="btn btn-primary">Enregistrer</button>
+                        <a href="{% url 'parking:parking_list' %}" class="btn btn-outline-secondary">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

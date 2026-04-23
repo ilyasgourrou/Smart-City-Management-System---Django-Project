@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Formulaire mission prioritaire | Smart City{% endblock %}
+{% block page_title %}{% if form.instance.pk %}Modifier une mission{% else %}Ajouter une mission{% endif %}{% endblock %}
+{% block page_subtitle %}Planification et suivi des interventions d’urgence{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-xl-9">
+        <div class="card app-card">
+            <div class="card-body p-4">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                    {% endif %}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">{{ form.priority_vehicle_profile.label }}</label>
+                            {{ form.priority_vehicle_profile }}
+                            <div class="text-danger small mt-1">{{ form.priority_vehicle_profile.errors }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">{{ form.titre.label }}</label>
+                            {{ form.titre }}
+                            <div class="text-danger small mt-1">{{ form.titre.errors }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">{{ form.origine.label }}</label>
+                            {{ form.origine }}
+                            <div class="text-danger small mt-1">{{ form.origine.errors }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">{{ form.destination.label }}</label>
+                            {{ form.destination }}
+                            <div class="text-danger small mt-1">{{ form.destination.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.statut.label }}</label>
+                            {{ form.statut }}
+                            <div class="text-danger small mt-1">{{ form.statut.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.date_debut.label }}</label>
+                            {{ form.date_debut }}
+                            <div class="text-danger small mt-1">{{ form.date_debut.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.date_fin_prevue.label }}</label>
+                            {{ form.date_fin_prevue }}
+                            <div class="text-danger small mt-1">{{ form.date_fin_prevue.errors }}</div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">{{ form.impact_circulation.label }}</label>
+                            {{ form.impact_circulation }}
+                            <div class="text-danger small mt-1">{{ form.impact_circulation.errors }}</div>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 mt-4">
+                        <button class="btn btn-primary">Enregistrer</button>
+                        <a href="{% url 'vehicles:prioritymission_list' %}" class="btn btn-outline-secondary">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

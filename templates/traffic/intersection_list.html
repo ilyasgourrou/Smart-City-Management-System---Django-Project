@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}Intersections | Smart City{% endblock %}
+{% block page_title %}Intersections{% endblock %}
+{% block page_subtitle %}Points de connexion du réseau routier{% endblock %}
+
+{% block content %}
+<div class="card filter-card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-lg-4">
+                <label class="form-label">Recherche</label>
+                <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Nom ou code">
+            </div>
+            <div class="col-lg-3">
+                <label class="form-label">Zone</label>
+                <select name="zone" class="form-select">
+                    <option value="">Toutes</option>
+                    {% for zone in zones %}
+                        <option value="{{ zone.id }}" {% if selected_zone == zone.id|stringformat:'s' %}selected{% endif %}>{{ zone.nom }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-lg-3">
+                <label class="form-label">Statut</label>
+                <select name="statut" class="form-select">
+                    <option value="">Tous</option>
+                    {% for value, label in statut_choices %}
+                        <option value="{{ value }}" {% if selected_statut == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-lg-2 d-flex gap-2">
+                <button class="btn btn-primary w-100">Filtrer</button>
+                <a href="{% url 'traffic:intersection_list' %}" class="btn btn-outline-secondary">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="section-title mb-0">Liste des intersections</h3>
+    <a href="{% url 'traffic:intersection_add' %}" class="btn btn-success">Ajouter</a>
+</div>
+
+<div class="card app-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Nom</th>
+                    <th>Code</th>
+                    <th>Zone</th>
+                    <th>Coordonnées</th>
+                    <th>Statut</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for intersection in intersections %}
+                <tr>
+                    <td><a href="{{ intersection.get_absolute_url }}" class="fw-semibold text-decoration-none">{{ intersection.nom }}</a></td>
+                    <td>{{ intersection.code }}</td>
+                    <td>{{ intersection.zone.nom }}</td>
+                    <td>{{ intersection.latitude }}, {{ intersection.longitude }}</td>
+                    <td><span class="badge text-bg-primary">{{ intersection.get_statut_display }}</span></td>
+                    <td class="text-end">
+                        <a href="{{ intersection.get_absolute_url }}" class="btn btn-sm btn-outline-primary">Voir</a>
+                        <a href="{% url 'traffic:intersection_edit' intersection.pk %}" class="btn btn-sm btn-outline-warning">Modifier</a>
+                        <a href="{% url 'traffic:intersection_delete' intersection.pk %}" class="btn btn-sm btn-outline-danger">Supprimer</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center py-4 text-muted">Aucune intersection trouvée.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% include 'includes/pagination.html' %}
+{% endblock %}

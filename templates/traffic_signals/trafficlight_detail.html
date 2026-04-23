@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Détail feu | Smart City{% endblock %}
+{% block page_title %}Détail d’un feu de circulation{% endblock %}
+{% block page_subtitle %}Configuration et historique d’un feu intelligent{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-xl-7">
+        <div class="card app-card mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h3 class="fw-bold mb-1">{{ traffic_light.code }}</h3>
+                        <p class="text-muted mb-0">{{ traffic_light.intersection.nom }}</p>
+                    </div>
+                    <span class="light-state large state-{{ traffic_light.etat_actuel }}"></span>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">État</span>
+                        <span class="info-value">{{ traffic_light.get_etat_actuel_display }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Cycle</span>
+                        <span class="info-value">{{ traffic_light.duree_cycle }} sec</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Mode</span>
+                        <span class="info-value">{{ traffic_light.get_mode_fonctionnement_display }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Impact</span>
+                        <span class="info-value">{{ traffic_light.impact_fluidite }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card app-card">
+            <div class="card-body">
+                <h5 class="section-title">Historique des changements</h5>
+                <div class="timeline-list">
+                    {% for item in history %}
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div>
+                            <div class="fw-semibold">{{ item.get_ancien_etat_display }} → {{ item.get_nouvel_etat_display }}</div>
+                            <div class="small text-muted">{{ item.date_changement|date:"d/m/Y H:i" }}</div>
+                            <div class="small">{{ item.commentaire|default:"Aucun commentaire." }}</div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="text-muted">Aucun historique enregistré.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-5">
+        <div class="card app-card">
+            <div class="card-body">
+                <h5 class="section-title">Actions</h5>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'traffic_signals:trafficlight_edit' traffic_light.pk %}" class="btn btn-warning">Modifier / changer l’état</a>
+                    <a href="{% url 'traffic_signals:trafficlight_delete' traffic_light.pk %}" class="btn btn-danger">Supprimer</a>
+                    <a href="{% url 'traffic_signals:active_lights' %}" class="btn btn-outline-primary">Voir les feux actifs</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

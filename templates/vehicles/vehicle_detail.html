@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+{% block title %}Détail véhicule | Smart City{% endblock %}
+{% block page_title %}Détail d’un véhicule{% endblock %}
+{% block page_subtitle %}Vue complète du statut, des profils spécialisés et des impacts{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-xl-8">
+        <div class="card app-card mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+                    <div>
+                        <h3 class="fw-bold mb-1">{{ vehicle.immatriculation }}</h3>
+                        <p class="text-muted mb-0">{{ vehicle.type_vehicule.nom }}</p>
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <span class="badge text-bg-primary">{{ vehicle.get_etat_actuel_display }}</span>
+                        {% if vehicle.is_electric %}<span class="badge text-bg-success">Électrique</span>{% endif %}
+                        {% if vehicle.is_priority %}<span class="badge text-bg-danger">Prioritaire</span>{% endif %}
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Vitesse moyenne</span>
+                        <span class="info-value">{{ vehicle.vitesse_moyenne }} km/h</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Route actuelle</span>
+                        <span class="info-value">{{ vehicle.route_actuelle|default:"—" }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Zone actuelle</span>
+                        <span class="info-value">{{ vehicle.zone_actuelle|default:"—" }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Créé le</span>
+                        <span class="info-value">{{ vehicle.date_creation|date:"d/m/Y H:i" }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Départ</span>
+                        <span class="info-value">{{ vehicle.point_depart }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Destination</span>
+                        <span class="info-value">{{ vehicle.destination }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if vehicle.is_electric and vehicle.electric_profile_exists %}
+        <div class="card app-card mb-4 border-success-subtle">
+            <div class="card-body">
+                <h5 class="section-title">Profil véhicule électrique</h5>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="metric-box">
+                            <span class="metric-label">Batterie</span>
+                            <span class="metric-value">{{ vehicle.electric_profile.niveau_batterie }}%</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="metric-box">
+                            <span class="metric-label">Autonomie</span>
+                            <span class="metric-value">{{ vehicle.electric_profile.autonomie_estimee }} km</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="metric-box">
+                            <span class="metric-label">Recharge</span>
+                            <span class="metric-value">
+                                {% if vehicle.electric_profile.en_recharge %}En cours{% else %}Non{% endif %}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress mt-3">
+                    <div class="progress-bar bg-success" style="width: {{ vehicle.electric_profile.niveau_batterie }}%"></div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if vehicle.is_priority and vehicle.priority_profile_exists %}
+        <div class="card app-card mb-4 border-danger-subtle">
+            <div class="card-body">
+                <h5 class="section-title">Profil véhicule prioritaire</h5>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Service</span>
+                        <span class="info-value">{{ vehicle.priority_profile.get_service_type_display }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Priorité</span>
+                        <span class="info-value">{{ vehicle.priority_profile.niveau_priorite }}/5</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Statut mission</span>
+                        <span class="info-value">{{ vehicle.priority_profile.get_mission_statut_display }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Passage prioritaire</span>
+                        <span class="info-value">{% if vehicle.priority_profile.passage_prioritaire_active %}Activé{% else %}Désactivé{% endif %}</span>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span>Progression</span>
+                        <span>{{ vehicle.priority_profile.progression_mission }}%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-danger" style="width: {{ vehicle.priority_profile.progression_mission }}%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="card app-card">
+            <div class="card-body">
+                <h5 class="section-title">Impacts d’incidents</h5>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Incident</th>
+                                <th>Type d’impact</th>
+                                <th>Commentaire</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for impact in incident_impacts %}
+                            <tr>
+                                <td><a href="{{ impact.incident.get_absolute_url }}">{{ impact.incident.titre }}</a></td>
+                                <td>{{ impact.get_impact_type_display }}</td>
+                                <td>{{ impact.commentaire|default:"—" }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="3" class="text-center text-muted">Aucun impact recensé.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4">
+        <div class="card app-card mb-4">
+            <div class="card-body">
+                <h5 class="section-title">Actions</h5>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'vehicles:vehicle_edit' vehicle.pk %}" class="btn btn-warning">Modifier</a>
+                    <a href="{% url 'vehicles:vehicle_delete' vehicle.pk %}" class="btn btn-danger">Supprimer</a>
+                    <a href="{% url 'incidents:impacted_vehicles' %}" class="btn btn-outline-primary">Véhicules impactés</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card app-card mb-4">
+            <div class="card-body">
+                <h5 class="section-title">Sessions de recharge</h5>
+                <div class="d-flex flex-column gap-2">
+                    {% for session in charging_sessions %}
+                        <div class="soft-card">
+                            <strong>{{ session.station.code }}</strong><br>
+                            <small>{{ session.get_statut_display }} — {{ session.heure_debut|date:"d/m/Y H:i" }}</small>
+                        </div>
+                    {% empty %}
+                        <div class="text-muted">Aucune session.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        {% if missions %}
+        <div class="card app-card">
+            <div class="card-body">
+                <h5 class="section-title">Missions prioritaires</h5>
+                <div class="d-flex flex-column gap-2">
+                    {% for mission in missions %}
+                        <a href="{{ mission.get_absolute_url }}" class="route-alt-card">
+                            <strong>{{ mission.titre }}</strong>
+                            <span>{{ mission.get_statut_display }}</span>
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

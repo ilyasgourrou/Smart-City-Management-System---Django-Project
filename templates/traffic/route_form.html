@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}Formulaire route | Smart City{% endblock %}
+{% block page_title %}{% if form.instance.pk %}Modifier une route{% else %}Ajouter une route{% endif %}{% endblock %}
+{% block page_subtitle %}Configuration technique d’un axe routier{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-xl-10">
+        <div class="card app-card">
+            <div class="card-body p-4">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                    {% endif %}
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">{{ form.nom.label }}</label>
+                            {{ form.nom }}
+                            <div class="text-danger small mt-1">{{ form.nom.errors }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">{{ form.code.label }}</label>
+                            {{ form.code }}
+                            <div class="text-danger small mt-1">{{ form.code.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.zone.label }}</label>
+                            {{ form.zone }}
+                            <div class="text-danger small mt-1">{{ form.zone.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.longueur.label }}</label>
+                            {{ form.longueur }}
+                            <div class="text-danger small mt-1">{{ form.longueur.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.limitation_vitesse.label }}</label>
+                            {{ form.limitation_vitesse }}
+                            <div class="text-danger small mt-1">{{ form.limitation_vitesse.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.sens_circulation.label }}</label>
+                            {{ form.sens_circulation }}
+                            <div class="text-danger small mt-1">{{ form.sens_circulation.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.nombre_voies.label }}</label>
+                            {{ form.nombre_voies }}
+                            <div class="text-danger small mt-1">{{ form.nombre_voies.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.etat.label }}</label>
+                            {{ form.etat }}
+                            <div class="text-danger small mt-1">{{ form.etat.errors }}</div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">{{ form.description.label }}</label>
+                            {{ form.description }}
+                            <div class="text-danger small mt-1">{{ form.description.errors }}</div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">{{ form.intersections.label }}</label>
+                            {{ form.intersections }}
+                            <div class="form-text">{{ form.intersections.help_text }}</div>
+                            <div class="text-danger small mt-1">{{ form.intersections.errors }}</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary">Enregistrer</button>
+                        <a href="{% url 'traffic:route_list' %}" class="btn btn-outline-secondary">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

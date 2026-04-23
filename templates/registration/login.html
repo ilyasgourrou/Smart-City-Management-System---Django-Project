@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Connexion | Smart City{% endblock %}
+{% block page_title %}Connexion{% endblock %}
+{% block page_subtitle %}Accès sécurisé à la plateforme Smart City{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-60">
+    <div class="col-lg-5">
+        <div class="card app-card auth-card border-0 shadow-lg">
+            <div class="card-body p-4 p-lg-5">
+                <div class="text-center mb-4">
+                    <div class="auth-icon mb-3">🏙️</div>
+                    <h2 class="fw-bold mb-2">Bienvenue</h2>
+                    <p class="text-muted mb-0">
+                        Connectez-vous pour gérer les routes, les incidents, les véhicules et les infrastructures intelligentes.
+                    </p>
+                </div>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.username.label }}</label>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                            <div class="text-danger small mt-1">{{ form.username.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">{{ form.password.label }}</label>
+                        {{ form.password }}
+                        {% if form.password.errors %}
+                            <div class="text-danger small mt-1">{{ form.password.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 btn-lg">
+                        Se connecter
+                    </button>
+                </form>
+
+                <div class="mt-4 text-center text-muted small">
+                    Utilisez l’interface d’administration Django pour piloter les données internes.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

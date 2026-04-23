@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Détail type véhicule | Smart City{% endblock %}
+{% block page_title %}Détail d’un type de véhicule{% endblock %}
+{% block page_subtitle %}Description et gestion d’une catégorie de véhicule{% endblock %}
+
+{% block content %}
+<div class="card app-card">
+    <div class="card-body">
+        <h3 class="fw-bold">{{ vehicle_type.nom }}</h3>
+        <p class="text-muted">{{ vehicle_type.description|default:"Aucune description disponible." }}</p>
+        <div class="d-flex gap-2">
+            <a href="{% url 'vehicles:vehicletype_edit' vehicle_type.pk %}" class="btn btn-warning">Modifier</a>
+            <a href="{% url 'vehicles:vehicletype_delete' vehicle_type.pk %}" class="btn btn-danger">Supprimer</a>
+            <a href="{% url 'vehicles:vehicle_list' %}?type={{ vehicle_type.pk }}" class="btn btn-outline-primary">Voir les véhicules de ce type</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

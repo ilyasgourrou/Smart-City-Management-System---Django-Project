@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Véhicules impactés | Smart City{% endblock %}
+{% block page_title %}Véhicules impactés{% endblock %}
+{% block page_subtitle %}Flotte affectée par les incidents actifs{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    {% for vehicle in vehicles %}
+    <div class="col-lg-6 col-xl-4">
+        <div class="card app-card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                    <div>
+                        <h5 class="fw-bold mb-1">
+                            <a href="{{ vehicle.get_absolute_url }}" class="text-decoration-none">{{ vehicle.immatriculation }}</a>
+                        </h5>
+                        <div class="text-muted">{{ vehicle.type_vehicule.nom }}</div>
+                    </div>
+                    <span class="badge text-bg-warning">Impacté</span>
+                </div>
+
+                <div class="info-grid compact-grid">
+                    <div class="info-item">
+                        <span class="info-label">État</span>
+                        <span class="info-value">{{ vehicle.get_etat_actuel_display }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Zone</span>
+                        <span class="info-value">{{ vehicle.zone_actuelle|default:"—" }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Route</span>
+                        <span class="info-value">{{ vehicle.route_actuelle|default:"—" }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Destination</span>
+                        <span class="info-value">{{ vehicle.destination }}</span>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <a href="{{ vehicle.get_absolute_url }}" class="btn btn-outline-primary btn-sm">Détail</a>
+                    <a href="{% url 'vehicles:vehicle_edit' vehicle.pk %}" class="btn btn-outline-warning btn-sm">Modifier</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="card app-card">
+            <div class="card-body text-center py-5 text-muted">
+                Aucun véhicule impacté.
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% include 'includes/pagination.html' %}
+{% endblock %}

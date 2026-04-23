@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% block title %}Formulaire incident | Smart City{% endblock %}
+{% block page_title %}{% if form.instance.pk %}Modifier un incident{% else %}Ajouter un incident{% endif %}{% endblock %}
+{% block page_subtitle %}Enregistrement des perturbations routières et de leurs impacts{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-xxl-10">
+        <div class="card app-card">
+            <div class="card-body p-4">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                    {% endif %}
+
+                    <h5 class="section-title mb-3">Informations générales</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">{{ form.titre.label }}</label>
+                            {{ form.titre }}
+                            <div class="text-danger small mt-1">{{ form.titre.errors }}</div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">{{ form.type_incident.label }}</label>
+                            {{ form.type_incident }}
+                            <div class="text-danger small mt-1">{{ form.type_incident.errors }}</div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">{{ form.gravite.label }}</label>
+                            {{ form.gravite }}
+                            <div class="text-danger small mt-1">{{ form.gravite.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.date_heure.label }}</label>
+                            {{ form.date_heure }}
+                            <div class="text-danger small mt-1">{{ form.date_heure.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.localisation.label }}</label>
+                            {{ form.localisation }}
+                            <div class="text-danger small mt-1">{{ form.localisation.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.duree_estimee.label }}</label>
+                            {{ form.duree_estimee }}
+                            <div class="text-danger small mt-1">{{ form.duree_estimee.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.statut.label }}</label>
+                            {{ form.statut }}
+                            <div class="text-danger small mt-1">{{ form.statut.errors }}</div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">{{ form.description.label }}</label>
+                            {{ form.description }}
+                            <div class="text-danger small mt-1">{{ form.description.errors }}</div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <div class="subform-panel priority-panel">
+                                <h5 class="mb-3">Impacts sur les routes</h5>
+                                <div class="mb-3">
+                                    <label class="form-label">{{ form.routes_impactees.label }}</label>
+                                    {{ form.routes_impactees }}
+                                    <div class="text-danger small mt-1">{{ form.routes_impactees.errors }}</div>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-md-8">
+                                        <label class="form-label">{{ form.niveau_impact_global.label }}</label>
+                                        {{ form.niveau_impact_global }}
+                                        <div class="text-danger small mt-1">{{ form.niveau_impact_global.errors }}</div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-check mt-4 pt-2">
+                                            {{ form.route_bloquee_global }}
+                                            <label class="form-check-label">{{ form.route_bloquee_global.label }}</label>
+                                        </div>
+                                        <div class="text-danger small mt-1">{{ form.route_bloquee_global.errors }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="subform-panel ev-panel">
+                                <h5 class="mb-3">Impacts sur les véhicules</h5>
+                                <div class="mb-3">
+                                    <label class="form-label">{{ form.vehicules_impactes.label }}</label>
+                                    {{ form.vehicules_impactes }}
+                                    <div class="text-danger small mt-1">{{ form.vehicules_impactes.errors }}</div>
+                                </div>
+                                <div>
+                                    <label class="form-label">{{ form.impact_vehicle_type.label }}</label>
+                                    {{ form.impact_vehicle_type }}
+                                    <div class="text-danger small mt-1">{{ form.impact_vehicle_type.errors }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button class="btn btn-primary">Enregistrer</button>
+                        <a href="{% url 'incidents:incident_list' %}" class="btn btn-outline-secondary">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

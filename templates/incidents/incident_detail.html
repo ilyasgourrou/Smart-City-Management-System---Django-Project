@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% block title %}Détail incident | Smart City{% endblock %}
+{% block page_title %}Détail d’un incident{% endblock %}
+{% block page_subtitle %}Impact sur le réseau, les véhicules et reroutage simplifié{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-xl-8">
+        <div class="card app-card mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+                    <div>
+                        <h3 class="fw-bold mb-1">{{ incident.titre }}</h3>
+                        <p class="text-muted mb-0">{{ incident.localisation }} — {{ incident.date_heure|date:"d/m/Y H:i" }}</p>
+                    </div>
+                    <div class="d-flex flex-column gap-2 align-items-end">
+                        <span class="badge text-bg-dark">{{ incident.get_type_incident_display }}</span>
+                        {% if incident.statut == 'actif' %}
+                            <span class="badge text-bg-danger">{{ incident.get_statut_display }}</span>
+                        {% elif incident.statut == 'en_cours' %}
+                            <span class="badge text-bg-warning">{{ incident.get_statut_display }}</span>
+                        {% else %}
+                            <span class="badge text-bg-success">{{ incident.get_statut_display }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Gravité</span>
+                        <span class="info-value">{{ incident.get_gravite_display }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Durée estimée</span>
+                        <span class="info-value">{{ incident.duree_estimee }} min</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Routes impactées</span>
+                        <span class="info-value">{{ incident.impacted_routes_count }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Véhicules impactés</span>
+                        <span class="info-value">{{ incident.impacted_vehicles_count }}</span>
+                    </div>
+                </div>
+
+                <hr>
+                <h5>Description</h5>
+                <p class="mb-0">{{ incident.description|default:"Aucune description fournie." }}</p>
+            </div>
+        </div>
+
+        <div class="card app-card mb-4">
+            <div class="card-body">
+                <h5 class="section-title">Routes impactées</h5>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Route</th>
+                                <th>Zone</th>
+                                <th>Impact</th>
+                                <th>Bloquée</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for impact in route_impacts %}
+                            <tr>
+                                <td><a href="{{ impact.route.get_absolute_url }}">{{ impact.route.nom }}</a></td>
+                                <td>{{ impact.route.zone.nom }}</td>
+                                <td>{{ impact.get_niveau_impact_display }}</td>
+                                <td>
+                                    {% if impact.route_bloquee %}
+                                        <span class="badge text-bg-danger">Oui</span>
+                                    {% else %}
+                                        <span class="badge text-bg-secondary">Non</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="4" class="text-center text-muted">Aucune route impactée.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card app-card">
+            <div class="card-body">
+                <h5 class="section-title">Véhicules impactés</h5>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Véhicule</th>
+                                <th>Type</th>
+                                <th>Impact</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for impact in vehicle_impacts %}
+                            <tr>
+                                <td><a href="{{ impact.vehicle.get_absolute_url }}">{{ impact.vehicle.immatriculation }}</a></td>
+                                <td>{{ impact.vehicle.type_vehicule.nom }}</td>
+                                <td>{{ impact.get_impact_type_display }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="3" class="text-center text-muted">Aucun véhicule impacté.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4">
+        <div class="card app-card mb-4">
+            <div class="card-body">
+                <h5 class="section-title">Actions</h5>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'incidents:incident_edit' incident.pk %}" class="btn btn-warning">Modifier</a>
+                    <a href="{% url 'incidents:incident_delete' incident.pk %}" class="btn btn-danger">Supprimer</a>
+                    <a href="{% url 'incidents:disrupted_routes' %}" class="btn btn-outline-primary">Routes perturbées</a>
+                    <a href="{% url 'incidents:impacted_vehicles' %}" class="btn btn-outline-primary">Véhicules impactés</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card app-card">
+            <div class="card-body">
+                <h5 class="section-title">Suggestions de reroutage</h5>
+                {% for key, item in rerouting_suggestions.items %}
+                    <div class="mb-3">
+                        <div class="fw-semibold mb-2">Alternative pour {{ item.route.nom }}</div>
+                        <div class="d-flex flex-column gap-2">
+                            {% for alt in item.alternatives %}
+                                <a href="{{ alt.get_absolute_url }}" class="route-alt-card">
+                                    <strong>{{ alt.nom }}</strong>
+                                    <span>{{ alt.zone.nom }} · {{ alt.get_etat_display }}</span>
+                                </a>
+                            {% empty %}
+                                <div class="soft-card">Aucune alternative crédible.</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="text-muted">Aucune suggestion disponible.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

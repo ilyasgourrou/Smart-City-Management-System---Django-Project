@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Formulaire type véhicule | Smart City{% endblock %}
+{% block page_title %}{% if form.instance.pk %}Modifier un type de véhicule{% else %}Ajouter un type de véhicule{% endif %}{% endblock %}
+{% block page_subtitle %}Paramétrage des catégories de véhicules{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-xl-7">
+        <div class="card app-card">
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.nom.label }}</label>
+                        {{ form.nom }}
+                        <div class="text-danger small mt-1">{{ form.nom.errors }}</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.description.label }}</label>
+                        {{ form.description }}
+                        <div class="text-danger small mt-1">{{ form.description.errors }}</div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary">Enregistrer</button>
+                        <a href="{% url 'vehicles:vehicletype_list' %}" class="btn btn-outline-secondary">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

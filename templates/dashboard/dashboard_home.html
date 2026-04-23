@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | Smart City{% endblock %}
+{% block page_title %}Dashboard global Smart City{% endblock %}
+{% block page_subtitle %}Synthèse opérationnelle du trafic, des incidents, des véhicules et de l’infrastructure{% endblock %}
+
+{% block content %}
+{% include 'includes/dashboard_cards.html' %}
+
+<div class="row g-4 mb-4">
+    <div class="col-xl-6">
+        <div class="card app-card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="section-title mb-0">Véhicules par type</h5>
+                    <a href="{% url 'vehicles:vehicle_list' %}" class="btn btn-sm btn-outline-primary">Voir</a>
+                </div>
+                <div class="d-flex flex-column gap-3">
+                    {% for item in vehicles_by_type %}
+                    <div>
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>{{ item.type_vehicule__nom }}</span>
+                            <strong>{{ item.total }}</strong>
+                        </div>
+                        <div class="progress progress-thin">
+                            <div class="progress-bar" style="width: {% widthratio item.total stats.total_vehicles 100 %}%"></div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="text-muted">Aucune donnée.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-6">
+        <div class="card app-card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="section-title mb-0">État des feux</h5>
+                    <a href="{% url 'traffic_signals:trafficlight_list' %}" class="btn btn-sm btn-outline-primary">Voir</a>
+                </div>
+                <div class="row g-3">
+                    {% for item in lights_by_state %}
+                    <div class="col-md-4">
+                        <div class="metric-box text-center">
+                            <div class="mb-2">
+                                <span class="light-state mx-auto state-{{ item.etat_actuel }}"></span>
+                            </div>
+                            <span class="metric-label">{{ item.etat_actuel|title }}</span>
+                            <span class="metric-value">{{ item.total }}</span>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12 text-muted">Aucune donnée.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-xl-4">
+        <div class="card app-card h-100">
+            <div class="card-body">
+                <h5 class="section-title">Derniers incidents</h5>
+                <div class="d-flex flex-column gap-2">
+                    {% for incident in latest_incidents %}
+                    <a href="{{ incident.get_absolute_url }}" class="route-alt-card">
+                        <strong>{{ incident.titre }}</strong>
+                        <span>{{ incident.get_gravite_display }} · {{ incident.get_statut_display }}</span>
+                    </a>
+                    {% empty %}
+                    <div class="text-muted">Aucun incident récent.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4">
+        <div class="card app-card h-100">
+            <div class="card-body">
+                <h5 class="section-title">Routes référentes</h5>
+                <div class="d-flex flex-column gap-2">
+                    {% for route in latest_routes %}
+                    <a href="{{ route.get_absolute_url }}" class="route-alt-card">
+                        <strong>{{ route.nom }}</strong>
+                        <span>{{ route.zone.nom }} · {{ route.get_etat_display }}</span>
+                    </a>
+                    {% empty %}
+                    <div class="text-muted">Aucune route.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4">
+        <div class="card app-card h-100">
+            <div class="card-body">
+                <h5 class="section-title">Sessions de recharge récentes</h5>
+                <div class="d-flex flex-column gap-2">
+                    {% for session in latest_sessions %}
+                    <div class="soft-card">
+                        <strong>{{ session.vehicle.immatriculation }}</strong><br>
+                        <small>{{ session.station.code }} — {{ session.get_statut_display }}</small>
+                    </div>
+                    {% empty %}
+                    <div class="text-muted">Aucune session récente.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card app-card quick-links-panel">
+    <div class="card-body">
+        <h5 class="section-title mb-3">Accès rapides</h5>
+        <div class="quick-links-grid">
+            <a href="{% url 'incidents:active_incidents' %}" class="quick-link-card">Incidents actifs</a>
+            <a href="{% url 'incidents:disrupted_routes' %}" class="quick-link-card">Routes perturbées</a>
+            <a href="{% url 'incidents:impacted_vehicles' %}" class="quick-link-card">Véhicules impactés</a>
+            <a href="{% url 'parking:saturated_parkings' %}" class="quick-link-card">Parkings saturés</a>
+            <a href="{% url 'parking:available_parkings' %}" class="quick-link-card">Parkings disponibles</a>
+            <a href="{% url 'parking:charging_vehicles' %}" class="quick-link-card">EV en recharge</a>
+            <a href="{% url 'vehicles:prioritymission_ongoing' %}" class="quick-link-card">Missions en cours</a>
+            <a href="{% url 'traffic_signals:active_lights' %}" class="quick-link-card">Feux actifs</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,685 @@
+[
+{
+  "model": "core.zone",
+  "pk": 1,
+  "fields": {
+    "nom": "Centre-Ville",
+    "description": "Zone urbaine dense avec trafic élevé.",
+    "type_zone": "commerciale",
+    "actif": true
+  }
+},
+{
+  "model": "core.zone",
+  "pk": 2,
+  "fields": {
+    "nom": "Quartier Nord",
+    "description": "Zone résidentielle et administrative.",
+    "type_zone": "residentielle",
+    "actif": true
+  }
+},
+{
+  "model": "core.zone",
+  "pk": 3,
+  "fields": {
+    "nom": "Zone Sud",
+    "description": "Zone mixte avec accès logistique et parkings.",
+    "type_zone": "mixte",
+    "actif": true
+  }
+},
+{
+  "model": "traffic.intersection",
+  "pk": 1,
+  "fields": {
+    "nom": "Carrefour République",
+    "code": "INT-CV-01",
+    "zone": 1,
+    "latitude": "48.856600",
+    "longitude": "2.352200",
+    "statut": "actif"
+  }
+},
+{
+  "model": "traffic.intersection",
+  "pk": 2,
+  "fields": {
+    "nom": "Croisement Opéra",
+    "code": "INT-CV-02",
+    "zone": 1,
+    "latitude": "48.857200",
+    "longitude": "2.350800",
+    "statut": "actif"
+  }
+},
+{
+  "model": "traffic.intersection",
+  "pk": 3,
+  "fields": {
+    "nom": "Rond-point Préfecture",
+    "code": "INT-ND-01",
+    "zone": 2,
+    "latitude": "48.861000",
+    "longitude": "2.346000",
+    "statut": "actif"
+  }
+},
+{
+  "model": "traffic.intersection",
+  "pk": 4,
+  "fields": {
+    "nom": "Jonction Logistique Sud",
+    "code": "INT-SD-01",
+    "zone": 3,
+    "latitude": "48.850500",
+    "longitude": "2.360500",
+    "statut": "actif"
+  }
+},
+{
+  "model": "traffic.route",
+  "pk": 1,
+  "fields": {
+    "nom": "Avenue Centrale",
+    "code": "R-CV-AXE1",
+    "zone": 1,
+    "longueur": "3.50",
+    "limitation_vitesse": 50,
+    "sens_circulation": "double_sens",
+    "nombre_voies": 2,
+    "etat": "fluide",
+    "description": "Axe principal du centre-ville."
+  }
+},
+{
+  "model": "traffic.route",
+  "pk": 2,
+  "fields": {
+    "nom": "Boulevard République",
+    "code": "R-CV-AXE2",
+    "zone": 1,
+    "longueur": "2.20",
+    "limitation_vitesse": 50,
+    "sens_circulation": "double_sens",
+    "nombre_voies": 3,
+    "etat": "ralentie",
+    "description": "Boulevard urbain dense."
+  }
+},
+{
+  "model": "traffic.route",
+  "pk": 3,
+  "fields": {
+    "nom": "Route Administrative Nord",
+    "code": "R-ND-AXE1",
+    "zone": 2,
+    "longueur": "4.10",
+    "limitation_vitesse": 60,
+    "sens_circulation": "double_sens",
+    "nombre_voies": 2,
+    "etat": "fluide",
+    "description": "Route desservant les bâtiments administratifs."
+  }
+},
+{
+  "model": "traffic.route",
+  "pk": 4,
+  "fields": {
+    "nom": "Voie Logistique Sud",
+    "code": "R-SD-AXE1",
+    "zone": 3,
+    "longueur": "5.80",
+    "limitation_vitesse": 70,
+    "sens_circulation": "sens_unique",
+    "nombre_voies": 2,
+    "etat": "travaux",
+    "description": "Voie stratégique pour poids lourds et logistique."
+  }
+},
+{
+  "model": "traffic.route",
+  "pk": 5,
+  "fields": {
+    "nom": "Rue des Parkings",
+    "code": "R-SD-AXE2",
+    "zone": 3,
+    "longueur": "1.80",
+    "limitation_vitesse": 30,
+    "sens_circulation": "double_sens",
+    "nombre_voies": 1,
+    "etat": "fluide",
+    "description": "Route d’accès aux parkings intelligents."
+  }
+},
+{
+  "model": "traffic.routeintersection",
+  "pk": 1,
+  "fields": {
+    "route": 1,
+    "intersection": 1,
+    "ordre": 1,
+    "type_connexion": "depart"
+  }
+},
+{
+  "model": "traffic.routeintersection",
+  "pk": 2,
+  "fields": {
+    "route": 1,
+    "intersection": 2,
+    "ordre": 2,
+    "type_connexion": "passage"
+  }
+},
+{
+  "model": "traffic.routeintersection",
+  "pk": 3,
+  "fields": {
+    "route": 2,
+    "intersection": 1,
+    "ordre": 1,
+    "type_connexion": "passage"
+  }
+},
+{
+  "model": "traffic.routeintersection",
+  "pk": 4,
+  "fields": {
+    "route": 2,
+    "intersection": 3,
+    "ordre": 2,
+    "type_connexion": "arrivee"
+  }
+},
+{
+  "model": "traffic.routeintersection",
+  "pk": 5,
+  "fields": {
+    "route": 3,
+    "intersection": 3,
+    "ordre": 1,
+    "type_connexion": "depart"
+  }
+},
+{
+  "model": "traffic.routeintersection",
+  "pk": 6,
+  "fields": {
+    "route": 4,
+    "intersection": 4,
+    "ordre": 1,
+    "type_connexion": "depart"
+  }
+},
+{
+  "model": "traffic.routeintersection",
+  "pk": 7,
+  "fields": {
+    "route": 5,
+    "intersection": 4,
+    "ordre": 1,
+    "type_connexion": "passage"
+  }
+},
+{
+  "model": "traffic.routeintersection",
+  "pk": 8,
+  "fields": {
+    "route": 5,
+    "intersection": 2,
+    "ordre": 2,
+    "type_connexion": "arrivee"
+  }
+},
+{
+  "model": "vehicles.vehicletype",
+  "pk": 1,
+  "fields": {
+    "nom": "Voiture",
+    "description": "Véhicule léger standard."
+  }
+},
+{
+  "model": "vehicles.vehicletype",
+  "pk": 2,
+  "fields": {
+    "nom": "Bus",
+    "description": "Transport collectif urbain."
+  }
+},
+{
+  "model": "vehicles.vehicletype",
+  "pk": 3,
+  "fields": {
+    "nom": "Camion",
+    "description": "Transport de marchandises."
+  }
+},
+{
+  "model": "vehicles.vehicletype",
+  "pk": 4,
+  "fields": {
+    "nom": "Moto",
+    "description": "Deux-roues motorisé."
+  }
+},
+{
+  "model": "vehicles.vehicletype",
+  "pk": 5,
+  "fields": {
+    "nom": "Ambulance",
+    "description": "Véhicule prioritaire médical."
+  }
+},
+{
+  "model": "vehicles.vehicletype",
+  "pk": 6,
+  "fields": {
+    "nom": "Police",
+    "description": "Véhicule prioritaire de police."
+  }
+},
+{
+  "model": "vehicles.vehicle",
+  "pk": 1,
+  "fields": {
+    "immatriculation": "AA-101-SC",
+    "type_vehicule": 1,
+    "etat_actuel": "en_circulation",
+    "vitesse_moyenne": "42.50",
+    "route_actuelle": 1,
+    "point_depart": "Centre Commercial",
+    "destination": "Hôtel de Ville",
+    "zone_actuelle": 1,
+    "is_electric": false,
+    "is_priority": false,
+    "date_creation": "2026-04-22T17:00:30.884Z"
+  }
+},
+{
+  "model": "vehicles.vehicle",
+  "pk": 2,
+  "fields": {
+    "immatriculation": "EV-202-SC",
+    "type_vehicule": 1,
+    "etat_actuel": "arrete",
+    "vitesse_moyenne": "28.00",
+    "route_actuelle": 5,
+    "point_depart": "Parking Sud Mobilité",
+    "destination": "Centre-Ville",
+    "zone_actuelle": 3,
+    "is_electric": true,
+    "is_priority": false,
+    "date_creation": "2026-04-22T17:00:30.887Z"
+  }
+},
+{
+  "model": "vehicles.vehicle",
+  "pk": 3,
+  "fields": {
+    "immatriculation": "BUS-303-SC",
+    "type_vehicule": 2,
+    "etat_actuel": "en_circulation",
+    "vitesse_moyenne": "31.00",
+    "route_actuelle": 2,
+    "point_depart": "Gare Nord",
+    "destination": "Centre-Ville",
+    "zone_actuelle": 1,
+    "is_electric": false,
+    "is_priority": false,
+    "date_creation": "2026-04-22T17:00:30.888Z"
+  }
+},
+{
+  "model": "vehicles.vehicle",
+  "pk": 4,
+  "fields": {
+    "immatriculation": "TRK-404-SC",
+    "type_vehicule": 3,
+    "etat_actuel": "ralenti",
+    "vitesse_moyenne": "22.00",
+    "route_actuelle": 4,
+    "point_depart": "Dépôt Sud",
+    "destination": "Zone Logistique",
+    "zone_actuelle": 3,
+    "is_electric": false,
+    "is_priority": false,
+    "date_creation": "2026-04-22T17:00:30.890Z"
+  }
+},
+{
+  "model": "vehicles.vehicle",
+  "pk": 5,
+  "fields": {
+    "immatriculation": "AMB-501-SC",
+    "type_vehicule": 5,
+    "etat_actuel": "en_circulation",
+    "vitesse_moyenne": "65.00",
+    "route_actuelle": 2,
+    "point_depart": "Hôpital Central",
+    "destination": "Carrefour République",
+    "zone_actuelle": 1,
+    "is_electric": false,
+    "is_priority": true,
+    "date_creation": "2026-04-22T17:00:30.891Z"
+  }
+},
+{
+  "model": "vehicles.vehicle",
+  "pk": 6,
+  "fields": {
+    "immatriculation": "POL-601-SC",
+    "type_vehicule": 6,
+    "etat_actuel": "en_circulation",
+    "vitesse_moyenne": "58.00",
+    "route_actuelle": 3,
+    "point_depart": "Commissariat Nord",
+    "destination": "Centre-Ville",
+    "zone_actuelle": 2,
+    "is_electric": false,
+    "is_priority": true,
+    "date_creation": "2026-04-22T17:00:30.892Z"
+  }
+},
+{
+  "model": "vehicles.electricvehicleprofile",
+  "pk": 1,
+  "fields": {
+    "vehicle": 2,
+    "niveau_batterie": 38,
+    "besoin_recharge": true,
+    "autonomie_estimee": "95.00",
+    "station_preferee": 1,
+    "en_recharge": true
+  }
+},
+{
+  "model": "vehicles.priorityvehicleprofile",
+  "pk": 1,
+  "fields": {
+    "vehicle": 5,
+    "service_type": "ambulance",
+    "niveau_priorite": 5,
+    "mission_statut": "en_route",
+    "passage_prioritaire_active": true,
+    "progression_mission": 65
+  }
+},
+{
+  "model": "vehicles.priorityvehicleprofile",
+  "pk": 2,
+  "fields": {
+    "vehicle": 6,
+    "service_type": "police",
+    "niveau_priorite": 4,
+    "mission_statut": "en_route",
+    "passage_prioritaire_active": true,
+    "progression_mission": 40
+  }
+},
+{
+  "model": "vehicles.prioritymission",
+  "pk": 1,
+  "fields": {
+    "priority_vehicle_profile": 1,
+    "titre": "Intervention médicale centre-ville",
+    "origine": "Hôpital Central",
+    "destination": "Boulevard République",
+    "statut": "en_cours",
+    "impact_circulation": "Passage prioritaire demandé sur les intersections du centre.",
+    "date_debut": "2026-04-22T16:25:30.818Z",
+    "date_fin_prevue": "2026-04-22T17:20:30.818Z"
+  }
+},
+{
+  "model": "vehicles.prioritymission",
+  "pk": 2,
+  "fields": {
+    "priority_vehicle_profile": 2,
+    "titre": "Sécurisation zone nord",
+    "origine": "Commissariat Nord",
+    "destination": "Préfecture",
+    "statut": "en_cours",
+    "impact_circulation": "Priorité de passage activée sur le secteur nord.",
+    "date_debut": "2026-04-22T16:45:30.818Z",
+    "date_fin_prevue": "2026-04-22T17:45:30.818Z"
+  }
+},
+{
+  "model": "traffic_signals.trafficlight",
+  "pk": 1,
+  "fields": {
+    "code": "TL-CV-01",
+    "intersection": 1,
+    "etat_actuel": "vert",
+    "duree_cycle": 90,
+    "mode_fonctionnement": "adaptatif",
+    "actif": true
+  }
+},
+{
+  "model": "traffic_signals.trafficlight",
+  "pk": 2,
+  "fields": {
+    "code": "TL-CV-02",
+    "intersection": 2,
+    "etat_actuel": "rouge",
+    "duree_cycle": 75,
+    "mode_fonctionnement": "fixe",
+    "actif": true
+  }
+},
+{
+  "model": "traffic_signals.trafficlight",
+  "pk": 3,
+  "fields": {
+    "code": "TL-ND-01",
+    "intersection": 3,
+    "etat_actuel": "orange",
+    "duree_cycle": 60,
+    "mode_fonctionnement": "adaptatif",
+    "actif": true
+  }
+},
+{
+  "model": "traffic_signals.trafficlightstatehistory",
+  "pk": 1,
+  "fields": {
+    "traffic_light": 1,
+    "ancien_etat": "rouge",
+    "nouvel_etat": "vert",
+    "date_changement": "2026-04-22T17:00:30.907Z",
+    "commentaire": "Priorité accordée à l’axe principal."
+  }
+},
+{
+  "model": "traffic_signals.trafficlightstatehistory",
+  "pk": 2,
+  "fields": {
+    "traffic_light": 2,
+    "ancien_etat": "vert",
+    "nouvel_etat": "rouge",
+    "date_changement": "2026-04-22T17:00:30.908Z",
+    "commentaire": "Cycle normal centre-ville."
+  }
+},
+{
+  "model": "incidents.incident",
+  "pk": 1,
+  "fields": {
+    "titre": "Accident Boulevard République",
+    "type_incident": "accident",
+    "date_heure": "2026-04-22T16:00:30.818Z",
+    "localisation": "Boulevard République",
+    "gravite": "elevee",
+    "duree_estimee": 90,
+    "statut": "actif",
+    "description": "Collision entre deux véhicules, circulation fortement ralentie."
+  }
+},
+{
+  "model": "incidents.incident",
+  "pk": 2,
+  "fields": {
+    "titre": "Travaux Voie Logistique Sud",
+    "type_incident": "travaux",
+    "date_heure": "2026-04-22T14:00:30.818Z",
+    "localisation": "Voie Logistique Sud",
+    "gravite": "moyenne",
+    "duree_estimee": 240,
+    "statut": "en_cours",
+    "description": "Travaux de réfection de chaussée sur une portion logistique."
+  }
+},
+{
+  "model": "incidents.incidentrouteimpact",
+  "pk": 1,
+  "fields": {
+    "incident": 1,
+    "route": 2,
+    "niveau_impact": "eleve",
+    "route_bloquee": false,
+    "commentaire": "Trafic dense avec intervention des secours."
+  }
+},
+{
+  "model": "incidents.incidentrouteimpact",
+  "pk": 2,
+  "fields": {
+    "incident": 2,
+    "route": 4,
+    "niveau_impact": "moyen",
+    "route_bloquee": true,
+    "commentaire": "Déviation temporaire conseillée."
+  }
+},
+{
+  "model": "incidents.incidentvehicleimpact",
+  "pk": 1,
+  "fields": {
+    "incident": 1,
+    "vehicle": 3,
+    "impact_type": "retard",
+    "commentaire": "Retard de ligne bus centre-ville."
+  }
+},
+{
+  "model": "incidents.incidentvehicleimpact",
+  "pk": 2,
+  "fields": {
+    "incident": 2,
+    "vehicle": 4,
+    "impact_type": "reroutage",
+    "commentaire": "Camion redirigé vers axe secondaire."
+  }
+},
+{
+  "model": "incidents.incidentvehicleimpact",
+  "pk": 3,
+  "fields": {
+    "incident": 1,
+    "vehicle": 5,
+    "impact_type": "priorite",
+    "commentaire": "Passage prioritaire accordé au véhicule médical."
+  }
+},
+{
+  "model": "parking.parking",
+  "pk": 1,
+  "fields": {
+    "nom": "Parking République",
+    "zone": 1,
+    "capacite": 120,
+    "places_occupees": 95,
+    "tarif_horaire": "2.50",
+    "actif": true,
+    "latitude": "48.856200",
+    "longitude": "2.351500"
+  }
+},
+{
+  "model": "parking.parking",
+  "pk": 2,
+  "fields": {
+    "nom": "Parking Préfecture Nord",
+    "zone": 2,
+    "capacite": 80,
+    "places_occupees": 40,
+    "tarif_horaire": "1.80",
+    "actif": true,
+    "latitude": "48.861500",
+    "longitude": "2.345000"
+  }
+},
+{
+  "model": "parking.parking",
+  "pk": 3,
+  "fields": {
+    "nom": "Parking Sud Mobilité",
+    "zone": 3,
+    "capacite": 150,
+    "places_occupees": 150,
+    "tarif_horaire": "1.50",
+    "actif": true,
+    "latitude": "48.850800",
+    "longitude": "2.360000"
+  }
+},
+{
+  "model": "parking.chargingstation",
+  "pk": 1,
+  "fields": {
+    "parking": 1,
+    "code": "CS-REP-01",
+    "puissance": "22.00",
+    "disponible": true,
+    "statut": "disponible"
+  }
+},
+{
+  "model": "parking.chargingstation",
+  "pk": 2,
+  "fields": {
+    "parking": 1,
+    "code": "CS-REP-02",
+    "puissance": "50.00",
+    "disponible": false,
+    "statut": "occupee"
+  }
+},
+{
+  "model": "parking.chargingstation",
+  "pk": 3,
+  "fields": {
+    "parking": 2,
+    "code": "CS-NORD-01",
+    "puissance": "11.00",
+    "disponible": true,
+    "statut": "disponible"
+  }
+},
+{
+  "model": "parking.chargingstation",
+  "pk": 4,
+  "fields": {
+    "parking": 3,
+    "code": "CS-SUD-01",
+    "puissance": "75.00",
+    "disponible": false,
+    "statut": "maintenance"
+  }
+},
+{
+  "model": "parking.chargingsession",
+  "pk": 1,
+  "fields": {
+    "station": 2,
+    "vehicle": 2,
+    "heure_debut": "2026-04-22T16:40:30.818Z",
+    "heure_fin_prevue": "2026-04-22T17:50:30.818Z",
+    "duree_estimee": 70,
+    "statut": "active"
+  }
+}
+]

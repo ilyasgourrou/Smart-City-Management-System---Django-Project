@@ -1,0 +1,11 @@
+{% if value == 'actif' or value == 'active' or value == 'vert' or value == 'fluide' or value == 'disponible' %}
+    <span class="badge rounded-pill text-bg-success">{{ label|default:value }}</span>
+{% elif value == 'orange' or value == 'ralentie' or value == 'moyenne' or value == 'planifiee' %}
+    <span class="badge rounded-pill text-bg-warning">{{ label|default:value }}</span>
+{% elif value == 'rouge' or value == 'bloquee' or value == 'critique' or value == 'en_panne' or value == 'maintenance' or value == 'hors_service' %}
+    <span class="badge rounded-pill text-bg-danger">{{ label|default:value }}</span>
+{% elif value == 'en_cours' or value == 'adaptatif' or value == 'en_route' or value == 'active' %}
+    <span class="badge rounded-pill text-bg-primary">{{ label|default:value }}</span>
+{% else %}
+    <span class="badge rounded-pill text-bg-secondary">{{ label|default:value }}</span>
+{% endif %}

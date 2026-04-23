@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block title %}Routes | Smart City{% endblock %}
+{% block page_title %}Routes urbaines{% endblock %}
+{% block page_subtitle %}Gestion du réseau routier et filtrage par zone / état{% endblock %}
+
+{% block content %}
+<div class="card filter-card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-lg-4">
+                <label class="form-label">Recherche</label>
+                <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Nom, code, description">
+            </div>
+            <div class="col-lg-3">
+                <label class="form-label">Zone</label>
+                <select name="zone" class="form-select">
+                    <option value="">Toutes</option>
+                    {% for zone in zones %}
+                        <option value="{{ zone.id }}" {% if selected_zone == zone.id|stringformat:'s' %}selected{% endif %}>{{ zone.nom }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-lg-3">
+                <label class="form-label">État</label>
+                <select name="etat" class="form-select">
+                    <option value="">Tous</option>
+                    {% for value, label in etat_choices %}
+                        <option value="{{ value }}" {% if selected_etat == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-lg-2 d-flex gap-2">
+                <button class="btn btn-primary w-100">Filtrer</button>
+                <a href="{% url 'traffic:route_list' %}" class="btn btn-outline-secondary">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="section-title mb-0">Liste des routes</h3>
+    <a href="{% url 'traffic:route_add' %}" class="btn btn-success">Ajouter une route</a>
+</div>
+
+<div class="card app-card">
+    <div class="table-responsive">
+        <table class="table align-middle table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Nom</th>
+                    <th>Code</th>
+                    <th>Zone</th>
+                    <th>Voies</th>
+                    <th>Vitesse</th>
+                    <th>État</th>
+                    <th>Incidents actifs</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for route in routes %}
+                <tr>
+                    <td><a href="{{ route.get_absolute_url }}" class="fw-semibold text-decoration-none">{{ route.nom }}</a></td>
+                    <td>{{ route.code }}</td>
+                    <td>{{ route.zone.nom }}</td>
+                    <td>{{ route.nombre_voies }}</td>
+                    <td>{{ route.limitation_vitesse }} km/h</td>
+                    <td>
+                        {% if route.is_perturbed %}
+                            <span class="badge text-bg-danger">Perturbée</span>
+                        {% else %}
+                            <span class="badge text-bg-success">{{ route.get_etat_display }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ route.active_incidents_count }}</td>
+                    <td class="text-end">
+                        <a href="{{ route.get_absolute_url }}" class="btn btn-sm btn-outline-primary">Voir</a>
+                        <a href="{% url 'traffic:route_edit' route.pk %}" class="btn btn-sm btn-outline-warning">Modifier</a>
+                        <a href="{% url 'traffic:route_delete' route.pk %}" class="btn btn-sm btn-outline-danger">Supprimer</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="text-center py-4 text-muted">Aucune route trouvée.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% include 'includes/pagination.html' %}
+{% endblock %}

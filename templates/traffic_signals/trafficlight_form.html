@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Formulaire feu | Smart City{% endblock %}
+{% block page_title %}{% if form.instance.pk %}Modifier un feu{% else %}Ajouter un feu{% endif %}{% endblock %}
+{% block page_subtitle %}Configuration d’un feu de circulation intelligent{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-xl-8">
+        <div class="card app-card">
+            <div class="card-body p-4">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                    {% endif %}
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">{{ form.code.label }}</label>
+                            {{ form.code }}
+                            <div class="text-danger small mt-1">{{ form.code.errors }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">{{ form.intersection.label }}</label>
+                            {{ form.intersection }}
+                            <div class="text-danger small mt-1">{{ form.intersection.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.etat_actuel.label }}</label>
+                            {{ form.etat_actuel }}
+                            <div class="text-danger small mt-1">{{ form.etat_actuel.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.duree_cycle.label }}</label>
+                            {{ form.duree_cycle }}
+                            <div class="text-danger small mt-1">{{ form.duree_cycle.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.mode_fonctionnement.label }}</label>
+                            {{ form.mode_fonctionnement }}
+                            <div class="text-danger small mt-1">{{ form.mode_fonctionnement.errors }}</div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                {{ form.actif }}
+                                <label class="form-check-label">{{ form.actif.label }}</label>
+                            </div>
+                            <div class="text-danger small mt-1">{{ form.actif.errors }}</div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">{{ form.commentaire_changement.label }}</label>
+                            {{ form.commentaire_changement }}
+                            <div class="text-danger small mt-1">{{ form.commentaire_changement.errors }}</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-2">
+                        <button class="btn btn-primary">Enregistrer</button>
+                        <a href="{% url 'traffic_signals:trafficlight_list' %}" class="btn btn-outline-secondary">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

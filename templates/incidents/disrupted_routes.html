@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Routes perturbées | Smart City{% endblock %}
+{% block page_title %}Routes perturbées{% endblock %}
+{% block page_subtitle %}Axes affectés par incidents, blocages ou travaux{% endblock %}
+
+{% block content %}
+<div class="card app-card">
+    <div class="table-responsive">
+        <table class="table align-middle table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Route</th>
+                    <th>Zone</th>
+                    <th>État</th>
+                    <th>Vitesse</th>
+                    <th>Voies</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for route in routes %}
+                <tr>
+                    <td>{{ route.nom }}</td>
+                    <td>{{ route.zone.nom }}</td>
+                    <td><span class="badge text-bg-danger">{{ route.get_etat_display }}</span></td>
+                    <td>{{ route.limitation_vitesse }} km/h</td>
+                    <td>{{ route.nombre_voies }}</td>
+                    <td class="text-end">
+                        <a href="{{ route.get_absolute_url }}" class="btn btn-sm btn-outline-primary">Voir</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center py-4 text-muted">Aucune route perturbée.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% include 'includes/pagination.html' %}
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Détail zone | Smart City{% endblock %}
+{% block page_title %}Détail d’une zone{% endblock %}
+{% block page_subtitle %}Vue détaillée d’un quartier ou secteur urbain{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card app-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+                    <div>
+                        <h3 class="fw-bold mb-1">{{ zone.nom }}</h3>
+                        <p class="text-muted mb-0">{{ zone.get_type_zone_display }}</p>
+                    </div>
+                    <div>
+                        {% if zone.actif %}
+                            <span class="badge text-bg-success">Zone active</span>
+                        {% else %}
+                            <span class="badge text-bg-secondary">Zone inactive</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Type</span>
+                        <span class="info-value">{{ zone.get_type_zone_display }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Routes</span>
+                        <span class="info-value">{{ zone.total_routes }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Intersections</span>
+                        <span class="info-value">{{ zone.total_intersections }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Parkings</span>
+                        <span class="info-value">{{ zone.total_parkings }}</span>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h5>Description</h5>
+                <p class="mb-0">{{ zone.description|default:"Aucune description fournie." }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card app-card h-100">
+            <div class="card-body">
+                <h5 class="section-title">Actions</h5>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'core:zone_edit' zone.pk %}" class="btn btn-warning">Modifier</a>
+                    <a href="{% url 'core:zone_delete' zone.pk %}" class="btn btn-danger">Supprimer</a>
+                    <a href="{% url 'traffic:route_list' %}?zone={{ zone.pk }}" class="btn btn-outline-primary">Voir les routes</a>
+                    <a href="{% url 'traffic:intersection_list' %}?zone={{ zone.pk }}" class="btn btn-outline-primary">Voir les intersections</a>
+                    <a href="{% url 'parking:parking_list' %}?q={{ zone.nom }}" class="btn btn-outline-primary">Voir les parkings</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

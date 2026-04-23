@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% block title %}Détail parking | Smart City{% endblock %}
+{% block page_title %}Détail d’un parking{% endblock %}
+{% block page_subtitle %}Capacité, disponibilité, bornes associées et niveau d’occupation{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-xl-8">
+        <div class="card app-card mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+                    <div>
+                        <h3 class="fw-bold mb-1">{{ parking.nom }}</h3>
+                        <p class="text-muted mb-0">{{ parking.zone.nom }} — {{ parking.latitude }}, {{ parking.longitude }}</p>
+                    </div>
+                    {% if parking.is_saturated %}
+                        <span class="badge text-bg-danger fs-6">Parking saturé</span>
+                    {% else %}
+                        <span class="badge text-bg-success fs-6">Places disponibles</span>
+                    {% endif %}
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Capacité</span>
+                        <span class="info-value">{{ parking.capacite }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Places occupées</span>
+                        <span class="info-value">{{ parking.places_occupees }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Places disponibles</span>
+                        <span class="info-value">{{ parking.places_disponibles }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Tarif horaire</span>
+                        <span class="info-value">{{ parking.tarif_horaire }} €</span>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span>Taux d’occupation</span>
+                        <span>{{ parking.taux_occupation }}%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar {% if parking.is_saturated %}bg-danger{% else %}bg-primary{% endif %}" style="width: {{ parking.taux_occupation }}%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card app-card">
+            <div class="card-body">
+                <h5 class="section-title">Bornes de recharge associées</h5>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Puissance</th>
+                                <th>Disponible</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for station in charging_stations %}
+                            <tr>
+                                <td><a href="{{ station.get_absolute_url }}">{{ station.code }}</a></td>
+                                <td>{{ station.puissance }} kW</td>
+                                <td>
+                                    {% if station.disponible %}
+                                        <span class="badge text-bg-success">Oui</span>
+                                    {% else %}
+                                        <span class="badge text-bg-secondary">Non</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ station.get_statut_display }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted">Aucune borne associée.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4">
+        <div class="card app-card mb-4">
+            <div class="card-body">
+                <h5 class="section-title">Actions</h5>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'parking:parking_edit' parking.pk %}" class="btn btn-warning">Modifier</a>
+                    <a href="{% url 'parking:parking_delete' parking.pk %}" class="btn btn-danger">Supprimer</a>
+                    <a href="{% url 'parking:chargingstation_add' %}" class="btn btn-outline-primary">Ajouter une borne</a>
+                    <a href="{% url 'parking:available_parkings' %}" class="btn btn-outline-primary">Parkings disponibles</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card app-card">
+            <div class="card-body">
+                <h5 class="section-title">Résumé</h5>
+                <div class="d-flex flex-column gap-2">
+                    <div class="soft-card">
+                        <strong>{{ charging_stations|length }}</strong><br>
+                        <small>borne(s) enregistrée(s)</small>
+                    </div>
+                    <div class="soft-card">
+                        <strong>{{ parking.places_disponibles }}</strong><br>
+                        <small>place(s) disponible(s)</small>
+                    </div>
+                    <div class="soft-card">
+                        <strong>{{ parking.taux_occupation }}%</strong><br>
+                        <small>occupation actuelle</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block title %}Zones | Smart City{% endblock %}
+{% block page_title %}Zones urbaines{% endblock %}
+{% block page_subtitle %}Lister, filtrer et administrer les quartiers et zones de la ville{% endblock %}
+
+{% block content %}
+<div class="card filter-card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-lg-5">
+                <label class="form-label">Recherche</label>
+                <input type="text" name="q" class="form-control" value="{{ q }}" placeholder="Nom ou description">
+            </div>
+            <div class="col-lg-3">
+                <label class="form-label">Type de zone</label>
+                <select name="type_zone" class="form-select">
+                    <option value="">Tous</option>
+                    {% for value, label in type_choices %}
+                        <option value="{{ value }}" {% if selected_type_zone == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-lg-2">
+                <label class="form-label">Actif</label>
+                <select name="actif" class="form-select">
+                    <option value="">Tous</option>
+                    <option value="true" {% if selected_actif == 'true' %}selected{% endif %}>Oui</option>
+                    <option value="false" {% if selected_actif == 'false' %}selected{% endif %}>Non</option>
+                </select>
+            </div>
+            <div class="col-lg-2 d-flex gap-2">
+                <button class="btn btn-primary w-100">Filtrer</button>
+                <a href="{% url 'core:zone_list' %}" class="btn btn-outline-secondary">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="section-title mb-0">Liste des zones</h3>
+    <a href="{% url 'core:zone_add' %}" class="btn btn-success">Ajouter une zone</a>
+</div>
+
+<div class="card app-card">
+    <div class="table-responsive">
+        <table class="table align-middle table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Nom</th>
+                    <th>Type</th>
+                    <th>Actif</th>
+                    <th>Routes</th>
+                    <th>Intersections</th>
+                    <th>Parkings</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for zone in zones %}
+                    <tr>
+                        <td>
+                            <a href="{{ zone.get_absolute_url }}" class="fw-semibold text-decoration-none">{{ zone.nom }}</a>
+                        </td>
+                        <td>{{ zone.get_type_zone_display }}</td>
+                        <td>
+                            {% if zone.actif %}
+                                <span class="badge text-bg-success">Active</span>
+                            {% else %}
+                                <span class="badge text-bg-secondary">Inactive</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ zone.total_routes }}</td>
+                        <td>{{ zone.total_intersections }}</td>
+                        <td>{{ zone.total_parkings }}</td>
+                        <td class="text-end">
+                            <a href="{{ zone.get_absolute_url }}" class="btn btn-sm btn-outline-primary">Voir</a>
+                            <a href="{% url 'core:zone_edit' zone.pk %}" class="btn btn-sm btn-outline-warning">Modifier</a>
+                            <a href="{% url 'core:zone_delete' zone.pk %}" class="btn btn-sm btn-outline-danger">Supprimer</a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center py-4 text-muted">Aucune zone trouvée.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% include 'includes/pagination.html' %}
+{% endblock %}

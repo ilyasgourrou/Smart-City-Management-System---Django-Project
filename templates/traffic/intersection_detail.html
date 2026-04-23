@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Détail intersection | Smart City{% endblock %}
+{% block page_title %}Détail d’une intersection{% endblock %}
+{% block page_subtitle %}Informations structurelles et connectivité{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card app-card">
+            <div class="card-body">
+                <h3 class="fw-bold">{{ intersection.nom }}</h3>
+                <p class="text-muted mb-4">Code : {{ intersection.code }}</p>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Zone</span>
+                        <span class="info-value">{{ intersection.zone.nom }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Latitude</span>
+                        <span class="info-value">{{ intersection.latitude }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Longitude</span>
+                        <span class="info-value">{{ intersection.longitude }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Statut</span>
+                        <span class="info-value">{{ intersection.get_statut_display }}</span>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h5 class="mb-3">Routes connectées</h5>
+                <div class="d-flex flex-wrap gap-2">
+                    {% for route in intersection.routes.all %}
+                        <a href="{{ route.get_absolute_url }}" class="chip-link">{{ route.nom }}</a>
+                    {% empty %}
+                        <span class="text-muted">Aucune route liée.</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card app-card">
+            <div class="card-body">
+                <h5 class="section-title">Actions</h5>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'traffic:intersection_edit' intersection.pk %}" class="btn btn-warning">Modifier</a>
+                    <a href="{% url 'traffic:intersection_delete' intersection.pk %}" class="btn btn-danger">Supprimer</a>
+                    <a href="{% url 'traffic_signals:trafficlight_list' %}?q={{ intersection.code }}" class="btn btn-outline-primary">Voir les feux liés</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

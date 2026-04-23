@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Formulaire session | Smart City{% endblock %}
+{% block page_title %}{% if form.instance.pk %}Modifier une session{% else %}Ajouter une session{% endif %}{% endblock %}
+{% block page_subtitle %}Planification et pilotage d’une session de recharge{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-xl-9">
+        <div class="card app-card">
+            <div class="card-body p-4">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                    {% endif %}
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">{{ form.station.label }}</label>
+                            {{ form.station }}
+                            <div class="text-danger small mt-1">{{ form.station.errors }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">{{ form.vehicle.label }}</label>
+                            {{ form.vehicle }}
+                            <div class="text-danger small mt-1">{{ form.vehicle.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.heure_debut.label }}</label>
+                            {{ form.heure_debut }}
+                            <div class="text-danger small mt-1">{{ form.heure_debut.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.heure_fin_prevue.label }}</label>
+                            {{ form.heure_fin_prevue }}
+                            <div class="text-danger small mt-1">{{ form.heure_fin_prevue.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.duree_estimee.label }}</label>
+                            {{ form.duree_estimee }}
+                            <div class="text-danger small mt-1">{{ form.duree_estimee.errors }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">{{ form.statut.label }}</label>
+                            {{ form.statut }}
+                            <div class="text-danger small mt-1">{{ form.statut.errors }}</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button class="btn btn-primary">Enregistrer</button>
+                        <a href="{% url 'parking:chargingsession_list' %}" class="btn btn-outline-secondary">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% block title %}Véhicules | Smart City{% endblock %}
+{% block page_title %}Flotte de véhicules{% endblock %}
+{% block page_subtitle %}Recherche, filtres et supervision de la mobilité urbaine{% endblock %}
+
+{% block content %}
+<div class="card filter-card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-xl-3 col-lg-4">
+                <label class="form-label">Immatriculation</label>
+                <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Rechercher...">
+            </div>
+            <div class="col-xl-2 col-lg-4">
+                <label class="form-label">Type</label>
+                <select name="type" class="form-select">
+                    <option value="">Tous</option>
+                    {% for item in vehicle_types %}
+                        <option value="{{ item.id }}" {% if selected_type == item.id|stringformat:'s' %}selected{% endif %}>{{ item.nom }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-xl-2 col-lg-4">
+                <label class="form-label">État</label>
+                <select name="etat" class="form-select">
+                    <option value="">Tous</option>
+                    {% for value, label in etat_choices %}
+                        <option value="{{ value }}" {% if selected_etat == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-xl-2 col-lg-4">
+                <label class="form-label">Électrique</label>
+                <select name="is_electric" class="form-select">
+                    <option value="">Tous</option>
+                    <option value="true" {% if selected_is_electric == 'true' %}selected{% endif %}>Oui</option>
+                    <option value="false" {% if selected_is_electric == 'false' %}selected{% endif %}>Non</option>
+                </select>
+            </div>
+            <div class="col-xl-2 col-lg-4">
+                <label class="form-label">Prioritaire</label>
+                <select name="is_priority" class="form-select">
+                    <option value="">Tous</option>
+                    <option value="true" {% if selected_is_priority == 'true' %}selected{% endif %}>Oui</option>
+                    <option value="false" {% if selected_is_priority == 'false' %}selected{% endif %}>Non</option>
+                </select>
+            </div>
+            <div class="col-xl-1 col-lg-4 d-flex gap-2">
+                <button class="btn btn-primary w-100">OK</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="section-title mb-0">Liste des véhicules</h3>
+    <a href="{% url 'vehicles:vehicle_add' %}" class="btn btn-success">Ajouter un véhicule</a>
+</div>
+
+<div class="row g-4">
+    {% for vehicle in vehicles %}
+    <div class="col-lg-6 col-xl-4">
+        <div class="card app-card h-100 vehicle-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                    <div>
+                        <h5 class="fw-bold mb-1">
+                            <a href="{{ vehicle.get_absolute_url }}" class="text-decoration-none">{{ vehicle.immatriculation }}</a>
+                        </h5>
+                        <div class="text-muted">{{ vehicle.type_vehicule.nom }}</div>
+                    </div>
+                    <div class="d-flex flex-column gap-2 align-items-end">
+                        <span class="badge text-bg-primary">{{ vehicle.get_etat_actuel_display }}</span>
+                        {% if vehicle.is_electric %}
+                            <span class="badge text-bg-success">Électrique</span>
+                        {% endif %}
+                        {% if vehicle.is_priority %}
+                            <span class="badge text-bg-danger">Prioritaire</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="vehicle-meta-grid">
+                    <div><span>Départ</span><strong>{{ vehicle.point_depart }}</strong></div>
+                    <div><span>Destination</span><strong>{{ vehicle.destination }}</strong></div>
+                    <div><span>Zone</span><strong>{{ vehicle.zone_actuelle|default:"—" }}</strong></div>
+                    <div><span>Route</span><strong>{{ vehicle.route_actuelle|default:"—" }}</strong></div>
+                </div>
+
+                {% if vehicle.is_electric and vehicle.electric_profile_exists %}
+                    <div class="mt-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>Batterie</span>
+                            <span>{{ vehicle.electric_profile.niveau_batterie }}%</span>
+                        </div>
+                        <div class="progress progress-thin">
+                            <div class="progress-bar" style="width: {{ vehicle.electric_profile.niveau_batterie }}%"></div>
+                        </div>
+                    </div>
+                {% endif %}
+
+                {% if vehicle.is_priority and vehicle.priority_profile_exists %}
+                    <div class="mt-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>Mission</span>
+                            <span>{{ vehicle.priority_profile.progression_mission }}%</span>
+                        </div>
+                        <div class="progress progress-thin bg-danger-subtle">
+                            <div class="progress-bar bg-danger" style="width: {{ vehicle.priority_profile.progression_mission }}%"></div>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <div class="d-flex gap-2 mt-4">
+                    <a href="{{ vehicle.get_absolute_url }}" class="btn btn-outline-primary btn-sm">Détail</a>
+                    <a href="{% url 'vehicles:vehicle_edit' vehicle.pk %}" class="btn btn-outline-warning btn-sm">Modifier</a>
+                    <a href="{% url 'vehicles:vehicle_delete' vehicle.pk %}" class="btn btn-outline-danger btn-sm">Supprimer</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="card app-card">
+            <div class="card-body text-center py-5 text-muted">
+                Aucun véhicule trouvé.
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% include 'includes/pagination.html' %}
+{% endblock %}

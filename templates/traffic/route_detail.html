@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+{% block title %}Détail route | Smart City{% endblock %}
+{% block page_title %}Détail d’une route{% endblock %}
+{% block page_subtitle %}État, connexions et suggestions de reroutage{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-xl-8">
+        <div class="card app-card mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                    <div>
+                        <h3 class="fw-bold mb-1">{{ route.nom }}</h3>
+                        <p class="text-muted mb-0">Code : {{ route.code }} — Zone : {{ route.zone.nom }}</p>
+                    </div>
+                    <div>
+                        {% if route.is_perturbed %}
+                            <span class="badge text-bg-danger fs-6">Route perturbée</span>
+                        {% else %}
+                            <span class="badge text-bg-success fs-6">{{ route.get_etat_display }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Longueur</span>
+                        <span class="info-value">{{ route.longueur }} km</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Vitesse</span>
+                        <span class="info-value">{{ route.limitation_vitesse }} km/h</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Sens</span>
+                        <span class="info-value">{{ route.get_sens_circulation_display }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Nombre de voies</span>
+                        <span class="info-value">{{ route.nombre_voies }}</span>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h5>Description</h5>
+                <p>{{ route.description|default:"Aucune description disponible." }}</p>
+            </div>
+        </div>
+
+        <div class="card app-card mb-4">
+            <div class="card-body">
+                <h5 class="section-title">Intersections liées</h5>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Ordre</th>
+                                <th>Intersection</th>
+                                <th>Code</th>
+                                <th>Type de connexion</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for relation in route_intersections %}
+                            <tr>
+                                <td>{{ relation.ordre }}</td>
+                                <td><a href="{{ relation.intersection.get_absolute_url }}">{{ relation.intersection.nom }}</a></td>
+                                <td>{{ relation.intersection.code }}</td>
+                                <td>{{ relation.get_type_connexion_display }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted">Aucune intersection liée.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card app-card">
+            <div class="card-body">
+                <h5 class="section-title">Incidents associés</h5>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Incident</th>
+                                <th>Impact</th>
+                                <th>Route bloquée</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for impact in related_incident_impacts %}
+                            <tr>
+                                <td><a href="{{ impact.incident.get_absolute_url }}">{{ impact.incident.titre }}</a></td>
+                                <td>{{ impact.get_niveau_impact_display }}</td>
+                                <td>
+                                    {% if impact.route_bloquee %}
+                                        <span class="badge text-bg-danger">Oui</span>
+                                    {% else %}
+                                        <span class="badge text-bg-secondary">Non</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ impact.incident.get_statut_display }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted">Aucun incident lié.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4">
+        <div class="card app-card mb-4">
+            <div class="card-body">
+                <h5 class="section-title">Actions</h5>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'traffic:route_edit' route.pk %}" class="btn btn-warning">Modifier</a>
+                    <a href="{% url 'traffic:route_delete' route.pk %}" class="btn btn-danger">Supprimer</a>
+                    <a href="{% url 'incidents:incident_list' %}" class="btn btn-outline-primary">Voir les incidents</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card app-card">
+            <div class="card-body">
+                <h5 class="section-title">Reroutage simplifié</h5>
+                <p class="text-muted small">
+                    Alternatives proposées dans la même zone, hors routes bloquées ou en travaux.
+                </p>
+                <div class="d-flex flex-column gap-2">
+                    {% for candidate in rerouting_candidates %}
+                        <a href="{{ candidate.get_absolute_url }}" class="route-alt-card">
+                            <strong>{{ candidate.nom }}</strong>
+                            <span>{{ candidate.get_etat_display }} · {{ candidate.limitation_vitesse }} km/h</span>
+                        </a>
+                    {% empty %}
+                        <div class="text-muted">Aucune alternative disponible.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

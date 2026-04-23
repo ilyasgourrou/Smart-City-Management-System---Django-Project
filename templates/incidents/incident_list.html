@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% block title %}Incidents | Smart City{% endblock %}
+{% block page_title %}Incidents routiers{% endblock %}
+{% block page_subtitle %}Suivi, filtrage et gestion des événements perturbateurs{% endblock %}
+
+{% block content %}
+<div class="card filter-card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-lg-4">
+                <label class="form-label">Recherche</label>
+                <input type="text" name="q" class="form-control" value="{{ q }}" placeholder="Titre, localisation, description">
+            </div>
+            <div class="col-lg-3">
+                <label class="form-label">Statut</label>
+                <select name="statut" class="form-select">
+                    <option value="">Tous</option>
+                    {% for value, label in statut_choices %}
+                        <option value="{{ value }}" {% if selected_statut == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-lg-3">
+                <label class="form-label">Gravité</label>
+                <select name="gravite" class="form-select">
+                    <option value="">Toutes</option>
+                    {% for value, label in gravite_choices %}
+                        <option value="{{ value }}" {% if selected_gravite == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-lg-2 d-flex gap-2">
+                <button class="btn btn-primary w-100">Filtrer</button>
+                <a href="{% url 'incidents:incident_list' %}" class="btn btn-outline-secondary">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="section-title mb-0">Liste des incidents</h3>
+    <div class="d-flex gap-2">
+        <a href="{% url 'incidents:active_incidents' %}" class="btn btn-outline-danger">Incidents actifs</a>
+        <a href="{% url 'incidents:incident_add' %}" class="btn btn-success">Ajouter un incident</a>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for incident in incidents %}
+    <div class="col-lg-6">
+        <div class="card app-card h-100 border-start border-4 {% if incident.statut == 'actif' %}border-danger{% elif incident.statut == 'en_cours' %}border-warning{% else %}border-success{% endif %}">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                    <div>
+                        <h5 class="fw-bold mb-1">
+                            <a href="{{ incident.get_absolute_url }}" class="text-decoration-none">{{ incident.titre }}</a>
+                        </h5>
+                        <div class="text-muted">{{ incident.localisation }}</div>
+                    </div>
+                    <div class="d-flex flex-column gap-2 align-items-end">
+                        <span class="badge text-bg-dark">{{ incident.get_type_incident_display }}</span>
+                        {% if incident.statut == 'actif' %}
+                            <span class="badge text-bg-danger">{{ incident.get_statut_display }}</span>
+                        {% elif incident.statut == 'en_cours' %}
+                            <span class="badge text-bg-warning">{{ incident.get_statut_display }}</span>
+                        {% else %}
+                            <span class="badge text-bg-success">{{ incident.get_statut_display }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="info-grid compact-grid">
+                    <div class="info-item">
+                        <span class="info-label">Gravité</span>
+                        <span class="info-value">{{ incident.get_gravite_display }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Durée estimée</span>
+                        <span class="info-value">{{ incident.duree_estimee }} min</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Routes impactées</span>
+                        <span class="info-value">{{ incident.impacted_routes_count }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Véhicules impactés</span>
+                        <span class="info-value">{{ incident.impacted_vehicles_count }}</span>
+                    </div>
+                </div>
+
+                <p class="mt-3 text-muted mb-0">{{ incident.description|truncatechars:140|default:"Aucune description." }}</p>
+
+                <div class="d-flex gap-2 mt-4">
+                    <a href="{{ incident.get_absolute_url }}" class="btn btn-outline-primary btn-sm">Détail</a>
+                    <a href="{% url 'incidents:incident_edit' incident.pk %}" class="btn btn-outline-warning btn-sm">Modifier</a>
+                    <a href="{% url 'incidents:incident_delete' incident.pk %}" class="btn btn-outline-danger btn-sm">Supprimer</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="card app-card">
+            <div class="card-body text-center py-5 text-muted">Aucun incident trouvé.</div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% include 'includes/pagination.html' %}
+{% endblock %}

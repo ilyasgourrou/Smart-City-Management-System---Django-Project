@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% block title %}Formulaire véhicule | Smart City{% endblock %}
+{% block page_title %}{% if form.instance.pk %}Modifier un véhicule{% else %}Ajouter un véhicule{% endif %}{% endblock %}
+{% block page_subtitle %}Paramétrage métier complet d’un véhicule{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-xxl-10">
+        <div class="card app-card">
+            <div class="card-body p-4">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                    {% endif %}
+
+                    <h5 class="section-title mb-3">Informations générales</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.immatriculation.label }}</label>
+                            {{ form.immatriculation }}
+                            <div class="text-danger small mt-1">{{ form.immatriculation.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.type_vehicule.label }}</label>
+                            {{ form.type_vehicule }}
+                            <div class="text-danger small mt-1">{{ form.type_vehicule.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.etat_actuel.label }}</label>
+                            {{ form.etat_actuel }}
+                            <div class="text-danger small mt-1">{{ form.etat_actuel.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.vitesse_moyenne.label }}</label>
+                            {{ form.vitesse_moyenne }}
+                            <div class="text-danger small mt-1">{{ form.vitesse_moyenne.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.route_actuelle.label }}</label>
+                            {{ form.route_actuelle }}
+                            <div class="text-danger small mt-1">{{ form.route_actuelle.errors }}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">{{ form.zone_actuelle.label }}</label>
+                            {{ form.zone_actuelle }}
+                            <div class="text-danger small mt-1">{{ form.zone_actuelle.errors }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">{{ form.point_depart.label }}</label>
+                            {{ form.point_depart }}
+                            <div class="text-danger small mt-1">{{ form.point_depart.errors }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">{{ form.destination.label }}</label>
+                            {{ form.destination }}
+                            <div class="text-danger small mt-1">{{ form.destination.errors }}</div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check mt-4">
+                                {{ form.is_electric }}
+                                <label class="form-check-label">{{ form.is_electric.label }}</label>
+                            </div>
+                            <div class="text-danger small mt-1">{{ form.is_electric.errors }}</div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check mt-4">
+                                {{ form.is_priority }}
+                                <label class="form-check-label">{{ form.is_priority.label }}</label>
+                            </div>
+                            <div class="text-danger small mt-1">{{ form.is_priority.errors }}</div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <div class="subform-panel ev-panel">
+                                <h5 class="mb-3">Profil électrique</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">{{ form.niveau_batterie.label }}</label>
+                                        {{ form.niveau_batterie }}
+                                        <div class="text-danger small mt-1">{{ form.niveau_batterie.errors }}</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">{{ form.autonomie_estimee.label }}</label>
+                                        {{ form.autonomie_estimee }}
+                                        <div class="text-danger small mt-1">{{ form.autonomie_estimee.errors }}</div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="form-label">{{ form.station_preferee.label }}</label>
+                                        {{ form.station_preferee }}
+                                        <div class="text-danger small mt-1">{{ form.station_preferee.errors }}</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-check">
+                                            {{ form.besoin_recharge }}
+                                            <label class="form-check-label">{{ form.besoin_recharge.label }}</label>
+                                        </div>
+                                        <div class="text-danger small mt-1">{{ form.besoin_recharge.errors }}</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-check">
+                                            {{ form.en_recharge }}
+                                            <label class="form-check-label">{{ form.en_recharge.label }}</label>
+                                        </div>
+                                        <div class="text-danger small mt-1">{{ form.en_recharge.errors }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="subform-panel priority-panel">
+                                <h5 class="mb-3">Profil prioritaire</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">{{ form.service_type.label }}</label>
+                                        {{ form.service_type }}
+                                        <div class="text-danger small mt-1">{{ form.service_type.errors }}</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">{{ form.niveau_priorite.label }}</label>
+                                        {{ form.niveau_priorite }}
+                                        <div class="text-danger small mt-1">{{ form.niveau_priorite.errors }}</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">{{ form.mission_statut.label }}</label>
+                                        {{ form.mission_statut }}
+                                        <div class="text-danger small mt-1">{{ form.mission_statut.errors }}</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">{{ form.progression_mission.label }}</label>
+                                        {{ form.progression_mission }}
+                                        <div class="text-danger small mt-1">{{ form.progression_mission.errors }}</div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-check">
+                                            {{ form.passage_prioritaire_active }}
+                                            <label class="form-check-label">{{ form.passage_prioritaire_active.label }}</label>
+                                        </div>
+                                        <div class="text-danger small mt-1">{{ form.passage_prioritaire_active.errors }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Enregistrer</button>
+                        <a href="{% url 'vehicles:vehicle_list' %}" class="btn btn-outline-secondary">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

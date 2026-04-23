@@ -1,0 +1,61 @@
+<div class="row g-4 mb-4">
+    <div class="col-md-6 col-xl-3">
+        <div class="kpi-card kpi-primary">
+            <div class="kpi-label">Total véhicules</div>
+            <div class="kpi-value">{{ stats.total_vehicles }}</div>
+            <div class="kpi-icon">🚗</div>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="kpi-card kpi-danger">
+            <div class="kpi-label">Incidents actifs</div>
+            <div class="kpi-value">{{ stats.active_incidents }}</div>
+            <div class="kpi-icon">⚠️</div>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="kpi-card kpi-warning">
+            <div class="kpi-label">Routes perturbées</div>
+            <div class="kpi-value">{{ stats.routes_perturbed }}</div>
+            <div class="kpi-icon">🛣️</div>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="kpi-card kpi-success">
+            <div class="kpi-label">Bornes disponibles</div>
+            <div class="kpi-value">{{ stats.available_stations }}</div>
+            <div class="kpi-icon">🔌</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6 col-xl-3">
+        <div class="kpi-card kpi-dark">
+            <div class="kpi-label">Parkings saturés</div>
+            <div class="kpi-value">{{ stats.saturated_parkings }}</div>
+            <div class="kpi-icon">🅿️</div>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="kpi-card kpi-info">
+            <div class="kpi-label">Places disponibles</div>
+            <div class="kpi-value">{{ stats.total_available_places }}</div>
+            <div class="kpi-icon">📍</div>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="kpi-card kpi-secondary">
+            <div class="kpi-label">EV en recharge</div>
+            <div class="kpi-value">{{ stats.ev_charging }}</div>
+            <div class="kpi-icon">🔋</div>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="kpi-card kpi-accent">
+            <div class="kpi-label">Missions en cours</div>
+            <div class="kpi-value">{{ stats.ongoing_priority_missions }}</div>
+            <div class="kpi-icon">🚨</div>
+        </div>
+    </div>
+</div>

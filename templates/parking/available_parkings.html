@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Parkings disponibles | Smart City{% endblock %}
+{% block page_title %}Parkings disponibles{% endblock %}
+{% block page_subtitle %}Localiser rapidement les parkings avec places libres{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    {% for parking in parkings %}
+    <div class="col-lg-6 col-xl-4">
+        <div class="card app-card border-start border-4 border-success h-100">
+            <div class="card-body">
+                <h5 class="fw-bold mb-1">
+                    <a href="{{ parking.get_absolute_url }}" class="text-decoration-none">{{ parking.nom }}</a>
+                </h5>
+                <div class="text-muted mb-3">{{ parking.zone.nom }}</div>
+
+                <div class="info-grid compact-grid">
+                    <div class="info-item">
+                        <span class="info-label">Places disponibles</span>
+                        <span class="info-value">{{ parking.places_disponibles }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Tarif / h</span>
+                        <span class="info-value">{{ parking.tarif_horaire }} €</span>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span>Occupation</span>
+                        <span>{{ parking.taux_occupation }}%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-success" style="width: {{ parking.taux_occupation }}%"></div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <a href="{{ parking.get_absolute_url }}" class="btn btn-outline-primary btn-sm">Voir détail</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="card app-card">
+            <div class="card-body text-center py-5 text-muted">
+                Aucun parking disponible.
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% include 'includes/pagination.html' %}
+{% endblock %}

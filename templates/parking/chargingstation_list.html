@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block title %}Bornes de recharge | Smart City{% endblock %}
+{% block page_title %}Bornes de recharge{% endblock %}
+{% block page_subtitle %}Supervision des bornes, disponibilité et état de fonctionnement{% endblock %}
+
+{% block content %}
+<div class="card filter-card mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-lg-4">
+                <label class="form-label">Recherche</label>
+                <input type="text" name="q" class="form-control" value="{{ q }}" placeholder="Code borne ou parking">
+            </div>
+            <div class="col-lg-3">
+                <label class="form-label">Statut</label>
+                <select name="statut" class="form-select">
+                    <option value="">Tous</option>
+                    {% for value, label in statut_choices %}
+                        <option value="{{ value }}" {% if selected_statut == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-lg-3">
+                <label class="form-label">Disponibilité</label>
+                <select name="disponible" class="form-select">
+                    <option value="">Tous</option>
+                    <option value="true" {% if selected_disponible == 'true' %}selected{% endif %}>Disponible</option>
+                    <option value="false" {% if selected_disponible == 'false' %}selected{% endif %}>Indisponible</option>
+                </select>
+            </div>
+            <div class="col-lg-2 d-flex gap-2">
+                <button class="btn btn-primary w-100">Filtrer</button>
+                <a href="{% url 'parking:chargingstation_list' %}" class="btn btn-outline-secondary">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="section-title mb-0">Liste des bornes</h3>
+    <a href="{% url 'parking:chargingstation_add' %}" class="btn btn-success">Ajouter une borne</a>
+</div>
+
+<div class="row g-4">
+    {% for station in stations %}
+    <div class="col-lg-6 col-xl-4">
+        <div class="card app-card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                    <div>
+                        <h5 class="fw-bold mb-1">
+                            <a href="{{ station.get_absolute_url }}" class="text-decoration-none">{{ station.code }}</a>
+                        </h5>
+                        <div class="text-muted">{{ station.parking.nom }}</div>
+                    </div>
+                    {% if station.disponible %}
+                        <span class="badge text-bg-success">Disponible</span>
+                    {% else %}
+                        <span class="badge text-bg-secondary">Indisponible</span>
+                    {% endif %}
+                </div>
+
+                <div class="info-grid compact-grid">
+                    <div class="info-item">
+                        <span class="info-label">Puissance</span>
+                        <span class="info-value">{{ station.puissance }} kW</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Statut</span>
+                        <span class="info-value">{{ station.get_statut_display }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Parking</span>
+                        <span class="info-value">{{ station.parking.nom }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Zone</span>
+                        <span class="info-value">{{ station.parking.zone.nom }}</span>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                    <a href="{{ station.get_absolute_url }}" class="btn btn-outline-primary btn-sm">Détail</a>
+                    <a href="{% url 'parking:chargingstation_edit' station.pk %}" class="btn btn-outline-warning btn-sm">Modifier</a>
+                    <a href="{% url 'parking:chargingstation_delete' station.pk %}" class="btn btn-outline-danger btn-sm">Supprimer</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="card app-card">
+            <div class="card-body text-center py-5 text-muted">
+                Aucune borne trouvée.
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% include 'includes/pagination.html' %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Supprimer zone | Smart City{% endblock %}
+{% block page_title %}Suppression d’une zone{% endblock %}
+{% block page_subtitle %}Confirmation de suppression{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card app-card border-danger">
+            <div class="card-body p-4 text-center">
+                <h4 class="mb-3">Confirmer la suppression</h4>
+                <p>
+                    Voulez-vous vraiment supprimer la zone
+                    <strong>{{ object.nom }}</strong> ?
+                </p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-center gap-2">
+                        <button type="submit" class="btn btn-danger">Oui, supprimer</button>
+                        <a href="{{ object.get_absolute_url }}" class="btn btn-outline-secondary">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

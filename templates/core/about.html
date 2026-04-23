@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}À propos | Smart City{% endblock %}
+{% block page_title %}À propos du projet{% endblock %}
+{% block page_subtitle %}Présentation académique et technique de l’application{% endblock %}
+
+{% block content %}
+<div class="card app-card">
+    <div class="card-body p-4">
+        <h3 class="fw-bold mb-3">Application Web Smart City avec Django</h3>
+        <p>
+            Ce projet  démontre la conception d’une plateforme web modulaire de supervision d’une ville intelligente.
+            Il s’appuie sur Django, SQLite, Django Templates, Bootstrap 5 et un modèle relationnel structuré.
+        </p>
+
+        <div class="row g-4 mt-1">
+            <div class="col-lg-6">
+                <div class="info-panel">
+                    <h5>Objectifs couverts</h5>
+                    <ul class="mb-0">
+                        <li>Gestion du réseau routier et des intersections</li>
+                        <li>Suivi des véhicules, EV et véhicules prioritaires</li>
+                        <li>Pilotage des feux de circulation</li>
+                        <li>Gestion d’incidents et reroutage simplifié</li>
+                        <li>Parkings intelligents et recharge électrique</li>
+                        <li>Tableau de bord global avec indicateurs</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="info-panel">
+                    <h5>Stack technique</h5>
+                    <ul class="mb-0">
+                        <li>Python </li>
+                        <li>Django</li>
+                        <li>HTML5 / CSS3</li>
+                        <li>Bootstrap 5</li>
+                        <li>SQLite compatible PostgreSQL</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
